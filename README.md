@@ -1,5 +1,9 @@
 # TrajectAI
 
+## Installer sur l'écran d'accueil
+
+TrajectAI peut être ajouté à l'écran d'accueil depuis son lien HTTPS, sans passer par une boutique. Sur Android, ouvrir le lien dans Chrome puis utiliser « Installer l'application » ou « Ajouter à l'écran d'accueil ». Sur iPhone, ouvrir le lien dans Safari, toucher « Partager », puis « Sur l'écran d'accueil » et « Ajouter ». L'application démarre ensuite depuis son icône. Une connexion Internet reste nécessaire pour calculer les trajets ; un écran indique quand le réseau est indisponible.
+
 ## Imports, partage et navigation
 
 La planification accepte une liste d'adresses (une par ligne), un fichier texte ou un fichier iCalendar `.ics` : seuls les événements du jour choisi qui comportent un lieu sont importés. Les événements récurrents d'un fichier `.ics` ne sont pas développés ; vérifiez les horaires et les lieux, en particulier les fuseaux horaires. Les lieux sont recherchés via les services de géocodage du projet. Un fichier importé est une copie ; dans les navigateurs compatibles, « Suivre un fichier » relit un fichier local autorisé toutes les 15 secondes tant que l'onglet reste ouvert.

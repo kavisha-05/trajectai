@@ -29,7 +29,7 @@ export default function Layout() {
       <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[2000] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">
         Aller au contenu
       </a>
-      <header className="sticky top-0 z-[1000] border-b border-line/70 bg-white/85 backdrop-blur-md">
+      <header className="sticky top-0 z-[1000] border-b border-line/70 bg-white">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
           <Link to="/" aria-label="TrajectAI, accueil">
             <Logo />

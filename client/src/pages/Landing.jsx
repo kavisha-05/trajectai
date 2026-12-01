@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { useTrip } from '../context/TripContext';
 import LivingStreet from '../components/LivingStreet';
+import InstallApp from '../components/InstallApp';
 
 const STEPS = [
   { title: 'Lister', text: "Saisissez vos démarches de la journée, dans n'importe quel ordre." },
@@ -69,6 +70,7 @@ export default function Landing() {
                 ou voir un exemple <ArrowRight size={15} />
               </Link>
             </div>
+            <InstallApp />
             <div className="mt-8 flex items-center gap-5 text-brand-700">
               {[Car, Bus, Bike, Footprints].map((I, i) => (
                 <I key={i} size={22} />

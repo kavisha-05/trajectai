@@ -52,6 +52,7 @@ function Orb({ state, size = 'h-56 w-56', onClick, label }) {
 export default function Assistant() {
   const [chatOpen, setChatOpen] = useState(false);
   const [voiceOpen, setVoiceOpen] = useState(false);
+  const [choiceOpen, setChoiceOpen] = useState(false);
   // Sur téléphone, les boutons flottants s'effacent quand on descend dans la page
   // (pour ne pas cacher le contenu) et reviennent dès qu'on remonte.
   const [fabHidden, setFabHidden] = useState(false);
@@ -328,12 +329,14 @@ export default function Assistant() {
 
   useEffect(() => {
     const onOpen = (e) => {
+      setChoiceOpen(false);
       setChatOpen(true);
       setVoiceOpen(false);
       if (e.detail) send(e.detail);
       else setTimeout(() => inputRef.current?.focus(), 50);
     };
     const onVoiceOpen = () => {
+      setChoiceOpen(false);
       setChatOpen(false);
       setVoiceOpen(true);
       if (canListen()) setTimeout(() => listen(true), 250);
@@ -360,24 +363,29 @@ export default function Assistant() {
 
   return (
     <>
-      {/* Boutons flottants : orbe vocale (principale) et chat */}
+      {/* Mascotte et choix du mode de conversation */}
       {!voiceOpen && !chatOpen && (
         <div
           className={`fixed right-4 bottom-24 z-[1100] flex flex-col items-center gap-3 transition-all duration-300 md:right-6 md:bottom-6 ${
             fabHidden ? 'pointer-events-none translate-y-6 opacity-0' : ''
           }`}
         >
-          <button
-            type="button"
-            onClick={() => setChatOpen(true)}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-brand-50 bg-brand-50 text-brand-700 shadow-card transition hover:border-brand-500 hover:bg-brand-100"
-            aria-label="Écrire à Milo"
-            title="Écrire à Milo"
-          >
-            <MessageSquareText size={19} />
-          </button>
           <div className="relative">
-            {tip && (
+            {choiceOpen && (
+              <div id="milo-choices" role="group" aria-label="Choisir comment contacter Milo" className="absolute right-0 bottom-full mb-3 w-64 rounded-2xl border border-line bg-white p-3 shadow-float">
+                <div className="mb-2 flex items-center justify-between gap-2 px-1">
+                  <p className="text-sm font-bold text-ink">Parler avec Milo</p>
+                  <button type="button" onClick={() => setChoiceOpen(false)} aria-label="Fermer les options de Milo" className="rounded-full p-1 text-slate-500 hover:bg-slate-100"><X size={17} /></button>
+                </div>
+                <button type="button" onClick={() => window.dispatchEvent(new Event('traject:voice-open'))} className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-ink hover:bg-brand-50">
+                  <Mic size={20} className="text-brand-600" /> Parler vocalement
+                </button>
+                <button type="button" onClick={() => { setChoiceOpen(false); setChatOpen(true); setTimeout(() => inputRef.current?.focus(), 50); }} className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-ink hover:bg-brand-50">
+                  <MessageSquareText size={20} className="text-brand-600" /> Conversation écrite
+                </button>
+              </div>
+            )}
+            {tip && !choiceOpen && (
               <button
                 type="button"
                 key={tip.text}
@@ -402,11 +410,13 @@ export default function Assistant() {
               type="button"
               onClick={() => {
                 setTip(null);
-                window.dispatchEvent(new Event('traject:voice-open'));
+                setChoiceOpen((open) => !open);
               }}
               className="block h-16 w-14 drop-shadow-md transition hover:scale-105 md:h-[74px] md:w-16"
-              aria-label="Parler à Milo"
-              title="Parler à Milo"
+              aria-label="Ouvrir les options de Milo"
+              aria-expanded={choiceOpen}
+              aria-controls="milo-choices"
+              title="Parler avec Milo"
             >
               <Mascot state={trip.loading ? 'think' : tip?.alert ? 'alert' : 'idle'} className="h-full w-full" />
             </button>
